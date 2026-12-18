@@ -2,24 +2,24 @@
 
 ## Day 2 · Testing a 4-bit unsigned comparator in Vivado
 
-Changing `a > b` to `a >= b` breaks exactly **16 of 256 input pairs**. The two runs use the same [SystemVerilog testbench](Day_02_Comparator_Assertions/tb/comparator_tb.sv). Only the greater-than comparison changes in the [design](Day_02_Comparator_Assertions/rtl/comparator.sv).
+Changing `a > b` to `a >= b` breaks exactly **16 of 256 input pairs**. The two runs use the same [SystemVerilog testbench](comparator_tb.sv). Only the greater-than comparison changes in the [design](comparator.sv).
 
 | Comparator | Tests | Passed | Failed | Final `{eq, gt, lt}` at (15, 15) | Waveform |
 | --- | ---: | ---: | ---: | :---: | --- |
-| Correct · `a > b` | 256 | 256 | 0 | `100` | [Correct run](Day_02_Comparator_Assertions/results/correct-waveform.webp) |
-| Injected fault · `a >= b` | 256 | 240 | 16 | `110` | [Faulty run](Day_02_Comparator_Assertions/results/faulty-waveform.webp) |
+| Correct · `a > b` | 256 | 256 | 0 | `100` | [Correct run](correct-waveform.webp) |
+| Injected fault · `a >= b` | 256 | 240 | 16 | `110` | [Faulty run](faulty-waveform.webp) |
 
 | Correct run | Faulty run |
 | :---: | :---: |
-| ![Correct run console showing 256 passes and zero failures](Day_02_Comparator_Assertions/results/correct-summary.webp) | ![Faulty run console showing 240 passes and 16 failures](Day_02_Comparator_Assertions/results/faulty-summary.webp) |
+| ![Correct run console showing 256 passes and zero failures](correct-summary.webp) | ![Faulty run console showing 240 passes and 16 failures](faulty-summary.webp) |
 
 ### Reading the waveforms
 
 The cursor at **2,560 ns** shows both inputs at hexadecimal `f` (15). In the correct run, only `eq` is high. In the faulty run, `eq` and `gt` are high together. The faulty run's counters show `000000f0` passes and `00000010` failures in hexadecimal, matching the decimal console totals.
 
-![Correct comparator waveform with eq high and gt low at the final pair](Day_02_Comparator_Assertions/results/correct-waveform.webp)
+![Correct comparator waveform with eq high and gt low at the final pair](correct-waveform.webp)
 
-![Faulty comparator waveform with both eq and gt high at the final pair](Day_02_Comparator_Assertions/results/faulty-waveform.webp)
+![Faulty comparator waveform with both eq and gt high at the final pair](faulty-waveform.webp)
 
 ### What the assertions check
 
@@ -35,7 +35,7 @@ Only the first assertion changes the pass and fail counters. Two failing asserti
 
 ### Reproduce in Vivado
 
-1. Add `rtl/comparator.sv` from the Day 2 folder to **Design Sources** and `tb/comparator_tb.sv` to **Simulation Sources**.
+1. From the repository root, add `comparator.sv` to **Design Sources** and `comparator_tb.sv` to **Simulation Sources**.
 2. Select `comparator_tb` as the simulation top. Launch behavioral simulation with assertions enabled and choose **Run All**.
 3. For the fault experiment, change only `assign gt = (a > b);` to `assign gt = (a >= b);` in the design. Relaunch the simulation and run to completion. The assertion errors are intentional.
 4. Restore `>` after the experiment. Leave the reference function unchanged throughout.
