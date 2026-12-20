@@ -1,0 +1,17 @@
+OPCODE:          0,TOTAL:        256,PASS:        256,FAIL:          0
+OPCODE:          1,TOTAL:        256,PASS:        256,FAIL:          0
+OPCODE:          2,TOTAL:        257,PASS:        257,FAIL:          0
+OPCODE:          3,TOTAL:        255,PASS:        255,FAIL:          0
+OPCODE:          4,TOTAL:        256,PASS:         81,FAIL:        175
+OPCODE:          5,TOTAL:        256,PASS:        256,FAIL:          0
+OPCODE:          6,TOTAL:        256,PASS:        256,FAIL:          0
+OPCODE:          7,TOTAL:        256,PASS:        256,FAIL:          0
+TOTAL TEST:        2048 TOTAL PASS:        1873 TOTAL FAIL:         175
+TOTAL POSSIBLE INPUT COMBINATIONS : 2048.00% 
+TESTED INPUTS                     : 2048.00% 
+UNIQUE INPUT COMBINATIONS         : 2047.00% 
+REPEATED INPUT COMBINATIONS       : 1.00% 
+MISSED INPUT COMBINATIONS         : 1.00% 
+coverage : 99.95% 
+miss     : 0.05% 
+repeated : 0.05% 
