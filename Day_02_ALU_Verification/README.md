@@ -1,6 +1,6 @@
 # Day 2 · Verifying a 4-bit ALU in Vivado
 
-The [testbench](tb/alu_tb.sv) checks all 16 × 16 input pairs for each of the [ALU’s eight operations](rtl/alu.sv). It waits 10 ns per test, compares the result and zero flag with a reference function, and checks both outputs for X or Z.
+The [testbench](tb/alu_tb.sv) checks all 16 × 16 input pairs for each of the [ALU’s eight operations](rtl/alu.sv). After each 10 ns delay, an immediate assertion compares `{zero, result}` with the reference function using `===`. An X or Z in either output fails the comparison for these binary inputs.
 
 ## Simulation results
 
@@ -9,7 +9,19 @@ The [testbench](tb/alu_tb.sv) checks all 16 × 16 input pairs for each of the [A
 | Original ALU | 2,048 | 2,048 | 0 | [Correct run](results/correct.txt) |
 | OR substituted for XOR | 2,048 | 1,873 | 175 | [Fault injection](results/xor-as-or.txt) |
 
-The excerpts transcribe the final eight tests and totals from the Vivado console screenshots. Spacing is normalized and local file paths are omitted.
+The two excerpts show the final eight tests and totals from the original runs, before the testbench reported results by opcode.
+
+## Per-opcode results
+
+The new Vivado run isolates all **175 failures to opcode 4 (XOR)**. Each of the other seven operations passed all 256 input pairs.
+
+![Vivado console showing 81 passes and 175 failures for opcode 4, with 1,873 passes across 2,048 tests](results/opcode-summary.png)
+
+[View the console summary as text](results/opcode-summary.txt)
+
+The testbench uses the three-bit `op` to index three unpacked arrays. Each input increments `total_counter[op]` and exactly one of `pass_counter[op]` or `fail_counter[op]`. After all 2,048 tests, two `foreach` loops print the eight rows and add up the totals.
+
+### Why 175 tests fail
 
 At **20,450 ns**, opcode 4 receives two operands equal to 15. XOR produces zero and sets the zero flag. OR produces 15 and clears the flag. In the testbench’s `{zero, result}` order, that changes `10000` to `01111`.
 

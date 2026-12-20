@@ -1,5 +1,7 @@
 # SV Verification Lab
 
+[4-bit ALU verification](Day_02_ALU_Verification/) · [Per-opcode results](Day_02_ALU_Verification/#per-opcode-results) · [Comparator testbench](Day_02_Comparator_Assertions/tb/comparator_tb.sv)
+
 ## Day 2 · Testing a 4-bit unsigned comparator in Vivado
 
 Changing `a > b` to `a >= b` breaks exactly **16 of 256 input pairs**. The two runs use the same [SystemVerilog testbench](Day_02_Comparator_Assertions/tb/comparator_tb.sv). Only the greater-than comparison changes in the [design](Day_02_Comparator_Assertions/rtl/comparator.sv).
