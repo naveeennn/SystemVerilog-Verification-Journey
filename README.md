@@ -1,6 +1,6 @@
 # SV Verification Lab
 
-[Day 3 · ALU input coverage](Day_03_ALU_Input_Coverage/) · [4-bit ALU verification](Day_02_ALU_Verification/) · [Per-opcode results](Day_02_ALU_Verification/#per-opcode-results) · [Comparator testbench](Day_02_Comparator_Assertions/tb/comparator_tb.sv)
+[Day 4 · ALU failure replay](Day_04_ALU_Failure_Replay/) · [Day 3 · ALU input coverage](Day_03_ALU_Input_Coverage/) · [4-bit ALU verification](Day_02_ALU_Verification/) · [Per-opcode results](Day_02_ALU_Verification/#per-opcode-results) · [Comparator testbench](Day_02_Comparator_Assertions/tb/comparator_tb.sv)
 
 ## Day 2 · Testing a 4-bit unsigned comparator in Vivado
 
